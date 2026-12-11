@@ -16,7 +16,7 @@ public class Customer
 // B-  What happens when a Customer variable is copied into another variable and one variable modifies the object ?
 //since customer is class not struct and class is refrence type copy the variable will copy the refrence so when on variable change both variable will see the same chnages 
 */
-#region 2
+/*#region 2
 public struct Shipment
 {
 
@@ -33,4 +33,26 @@ public struct Shipment
 //3- I cannot allow set and prevent get
 //b) How can private fields and public properties improve this design? 
 //privte fields hold the data so it will not be assiable for all
-//public properties act as controlled access points with validation 
+//public properties act as controlled access points with validation */
+#region 3
+// 02- . Create a DeliveryAddress struct
+
+public struct DeliveryAddress
+{
+    public string City;
+    public string Street;
+    public int BuildingNumber;
+
+    public DeliveryAddress(string city, string street, int buildingNumber)
+    {
+        City = city;
+        Street = street;
+        BuildingNumber = buildingNumber;
+    }
+
+    public string GetFullAddress()
+    {
+        return $"{BuildingNumber} {Street}, {City}";
+    }
+}
+#endregion
