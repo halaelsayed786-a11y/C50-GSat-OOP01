@@ -217,3 +217,98 @@ public struct DeliveryCenter
     }
 #endregion
 }
+#region 6
+// In Main, build a Console Application that does the following
+
+internal class Program
+{
+    static string ReadText(string label)
+    {
+        Console.Write(label);
+        return Console.ReadLine() ?? string.Empty;
+    }
+
+    static double ReadDouble(string label)
+    {
+        double value;
+        Console.Write(label);
+        while (!double.TryParse(Console.ReadLine(), out value))
+            Console.Write("Invalid number, try again: ");
+        return value;
+    }
+
+    static decimal ReadDecimal(string label)
+    {
+        decimal value;
+        Console.Write(label);
+        while (!decimal.TryParse(Console.ReadLine(), out value))
+            Console.Write("Invalid number, try again: ");
+        return value;
+    }
+
+    static int ReadInt(string label)
+    {
+        int value;
+        Console.Write(label);
+        while (!int.TryParse(Console.ReadLine(), out value))
+            Console.Write("Invalid number, try again: ");
+        return value;
+    }
+
+    static void Main(string[] args)
+    {
+        // a) Create a DeliveryCenter
+        DeliveryCenter center = new DeliveryCenter();
+
+        // b, c) Read three shipments and add them
+        for (int i = 1; i <= 3; i++)
+        {
+            Console.WriteLine($"Enter Shipment {i} Data");
+            string code = ReadText("Tracking Code: ");
+            string desc = ReadText("Description: ");
+            double weight = ReadDouble("Weight: ");
+            decimal fee = ReadDecimal("Delivery Fee: ");
+            string city = ReadText("City: ");
+            string street = ReadText("Street: ");
+            int building = ReadInt("Building Number: ");
+
+            DeliveryAddress address = new DeliveryAddress(city, street, building);
+            Shipment shipment = new Shipment(code, desc, weight, fee, address);
+
+            if (center.AddShipment(shipment))
+                Console.WriteLine("\nShipment added successfully.\n");
+            else
+                Console.WriteLine("\nDelivery center is full.\n");
+        }
+
+        // d) Print all shipments using the integer indexer
+        Console.WriteLine("--- All Shipments ---");
+        for (int i = 0; i < 3; i++)
+        {
+            center[i].PrintShipment();
+            Console.WriteLine();
+        }
+
+        // e, f, g) Search by tracking code using the string indexer
+        string search = ReadText("Enter a tracking code to search: ");
+        Shipment found = center[search];
+
+        if (found.TrackingCode != null)
+            Console.WriteLine($"Shipment found: {found.TrackingCode} - {found.Description}");
+        else
+            Console.WriteLine("Shipment not found.");
+
+        // h) Struct copy behavior
+        Console.WriteLine("\n--- Struct Copy Test ---");
+        DeliveryAddress original = new DeliveryAddress("Cairo", "Tahrir Street", 15);
+        DeliveryAddress copy = original;     // copies the value
+        copy.Street = "Makram Ebeid Street"; // modify only the copy
+        copy.BuildingNumber = 20;
+
+        Console.WriteLine($"Original Address: {original.GetFullAddress()}");
+        Console.WriteLine($"Copied Address: {copy.GetFullAddress()}");
+
+        Console.ReadKey();
+    }
+}
+#endregion
