@@ -154,3 +154,66 @@ public struct Shipment
     }
 }
 #endregion
+#region 5
+// Create a DeliveryCenter struct 
+public struct DeliveryCenter
+{
+    private Shipment[] _shipments;
+
+    public DeliveryCenter()
+    {
+        _shipments = new Shipment[10];
+    }
+
+    // Integer indexer
+    public Shipment this[int index]
+    {
+        get
+        {
+            if (_shipments == null || index < 0 || index >= _shipments.Length)
+                return default;
+            return _shipments[index];
+        }
+        set
+        {
+            if (_shipments == null || index < 0 || index >= _shipments.Length)
+                return;
+            _shipments[index] = value;
+        }
+    }
+
+    // String indexer
+    public Shipment this[string trackingCode]
+    {
+        get
+        {
+            if (_shipments == null)
+                return default;
+
+            foreach (Shipment s in _shipments)
+            {
+                if (s.TrackingCode != null && s.TrackingCode == trackingCode)
+                    return s;
+            }
+            return default;
+        }
+    }
+
+    public bool AddShipment(Shipment shipment)
+    {
+        if (_shipments == null)
+            return false;
+
+        for (int i = 0; i < _shipments.Length; i++)
+        {
+            // An empty slot is a default Shipment (TrackingCode == null)
+            if (_shipments[i].TrackingCode == null)
+            {
+                _shipments[i] = shipment;
+                return true;
+            }
+        }
+        return false;
+    }
+#endregion
+}
